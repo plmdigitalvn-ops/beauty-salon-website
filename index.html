@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Amour Beauty - Nối Mi & Nails Pink Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #FCE4EC;
+            --accent-pink: #F06292;
+            --rose-gold: #E57373;
+            --dark-pink: #880E4F;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FFF9FA;
+            color: #4A4A4A;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&q=80&w=1600') center/cover;
+        }
+        .btn-pink {
+            background: linear-gradient(135deg, #F06292, #E57373);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-pink:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(240, 98, 146, 0.4);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 192, 203, 0.3);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(136, 14, 79, 0.2);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .price-tag {
+            color: var(--accent-pink);
+            font-weight: 600;
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/70 backdrop-blur-lg border-b border-pink-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="text-2xl font-serif font-bold text-pink-600 tracking-tighter">L'Amour <span class="text-rose-400">Beauty</span></div>
+                <div class="hidden md:flex space-x-8 font-medium text-sm text-gray-600 uppercase tracking-widest">
+                    <a href="#about" class="hover:text-pink-500 transition">Giới thiệu</a>
+                    <a href="#services" class="hover:text-pink-500 transition">Dịch vụ</a>
+                    <a href="#reviews" class="hover:text-pink-500 transition">Đánh giá</a>
+                    <a href="#gallery" class="hover:text-pink-500 transition">Ảnh đẹp</a>
+                </div>
+                <button onclick="toggleBookingModal()" class="btn-pink px-6 py-2.5 rounded-full text-sm font-bold shadow-md">ĐẶT LỊCH</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section h-screen flex items-center justify-center text-center px-4">
+        <div class="max-w-3xl glass-card p-12 rounded-[3rem] shadow-xl border border-white">
+            <span class="text-pink-500 font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Chăm sóc sắc đẹp chuyên nghiệp</span>
+            <h1 class="text-5xl md:text-7xl mb-6 text-dark-pink italic">Nàng Xinh Đẹp <br><span class="font-normal not-italic">Theo Cách Riêng</span></h1>
+            <p class="text-gray-600 mb-8 leading-relaxed">Đến với L'Amour Beauty để tận hưởng những phút giây thư giãn và sở hữu bộ mi, bộ móng hoàn hảo nhất.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="toggleBookingModal()" class="btn-pink px-10 py-4 rounded-full font-bold text-lg">Hẹn Lịch Ngay</button>
+                <a href="#services" class="bg-white text-pink-500 border border-pink-200 px-10 py-4 rounded-full font-bold text-lg hover:bg-pink-50 transition">Bảng giá</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Giới thiệu (About) -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 relative">
+                <div class="absolute -top-4 -left-4 w-full h-full border-2 border-pink-200 rounded-3xl"></div>
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800" alt="Giới thiệu" class="rounded-3xl shadow-lg relative z-10 w-full object-cover h-[400px]">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-4xl font-serif text-dark-pink mb-6 italic">Câu Chuyện Của L'Amour</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Được thành lập từ niềm đam mê tôn vinh vẻ đẹp phụ nữ, L'Amour Beauty không chỉ là một tiệm làm đẹp mà còn là nơi giúp bạn giải tỏa căng thẳng. Chúng tôi chú trọng vào sự tỉ mỉ, an toàn và phong cách cá nhân hóa cho từng khách hàng.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="border-l-4 border-pink-400 pl-4">
+                        <h4 class="font-bold text-dark-pink text-xl">5000+</h4>
+                        <p class="text-sm text-gray-500">Khách hàng tin tưởng</p>
+                    </div>
+                    <div class="border-l-4 border-pink-400 pl-4">
+                        <h4 class="font-bold text-dark-pink text-xl">100%</h4>
+                        <p class="text-sm text-gray-500">Dụng cụ tiệt trùng</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dịch vụ & Giá (Services) -->
+    <section id="services" class="py-24 bg-pink-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif text-dark-pink mb-4">Dịch Vụ & Bảng Giá</h2>
+                <div class="w-24 h-1 bg-pink-300 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Mi Section -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="bg-pink-100 p-3 rounded-2xl">
+                            <svg class="w-8 h-8 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark-pink italic">Nối Mi Chuyên Nghiệp</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center border-b border-pink-50 pb-3">
+                            <div>
+                                <h4 class="font-semibold">Mi Classic Tự Nhiên</h4>
+                                <p class="text-xs text-gray-400">Phong cách nhẹ nhàng Hàn Quốc</p>
+                            </div>
+                            <span class="price-tag">350k</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-pink-50 pb-3">
+                            <div>
+                                <h4 class="font-semibold">Mi Volume Quyến Rũ</h4>
+                                <p class="text-xs text-gray-400">Dày đặc, tạo chiều sâu cho mắt</p>
+                            </div>
+                            <span class="price-tag">500k</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-pink-50 pb-3">
+                            <div>
+                                <h4 class="font-semibold">Uốn Mi Collagen</h4>
+                                <p class="text-xs text-gray-400">Mi cong tự nhiên từ 4-6 tuần</p>
+                            </div>
+                            <span class="price-tag">250k</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nail Section -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="bg-pink-100 p-3 rounded-2xl">
+                            <svg class="w-8 h-8 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark-pink italic">Thiết Kế Móng</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center border-b border-pink-50 pb-3">
+                            <div>
+                                <h4 class="font-semibold">Sơn Gel Cao Cấp</h4>
+                                <p class="text-xs text-gray-400">Hơn 200 màu sơn chuẩn auth</p>
+                            </div>
+                            <span class="price-tag">180k</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-pink-50 pb-3">
+                            <div>
+                                <h4 class="font-semibold">Nail Box / Úp Móng</h4>
+                                <p class="text-xs text-gray-400">Nhanh chóng, form chuẩn</p>
+                            </div>
+                            <span class="price-tag">300k</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-pink-50 pb-3">
+                            <div>
+                                <h4 class="font-semibold">Đắp Bột / Vẽ Nghệ Thuật</h4>
+                                <p class="text-xs text-gray-400">Tỉ mỉ từng chi tiết</p>
+                            </div>
+                            <span class="price-tag">Từ 400k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Đánh giá (Reviews) -->
+    <section id="reviews" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-center text-4xl font-serif text-dark-pink mb-16 italic">Khách Hàng Nói Gì?</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 bg-pink-50 rounded-3xl relative">
+                    <span class="text-6xl absolute -top-4 left-4 text-pink-200">“</span>
+                    <p class="text-gray-600 mb-6 relative z-10 italic">Mi làm ở đây cực kỳ nhẹ, không hề bị cộm hay ngứa mắt. Form mi rất hợp với khuôn mặt mình.</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-pink-300 rounded-full"></div>
+                        <div>
+                            <h5 class="font-bold text-dark-pink text-sm">Hương Giang</h5>
+                            <div class="text-yellow-400 text-xs">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-8 bg-pink-50 rounded-3xl relative">
+                    <span class="text-6xl absolute -top-4 left-4 text-pink-200">“</span>
+                    <p class="text-gray-600 mb-6 relative z-10 italic">Nails vẽ rất đẹp và bền. Mình làm cả tháng mà vẫn chưa bong tróc gì cả. Sẽ quay lại thường xuyên!</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-pink-300 rounded-full"></div>
+                        <div>
+                            <h5 class="font-bold text-dark-pink text-sm">Minh Anh</h5>
+                            <div class="text-yellow-400 text-xs">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-8 bg-pink-50 rounded-3xl relative">
+                    <span class="text-6xl absolute -top-4 left-4 text-pink-200">“</span>
+                    <p class="text-gray-600 mb-6 relative z-10 italic">Không gian tiệm rất thơm và chill. Nhân viên tư vấn nhiệt tình, không chèo kéo khách mua thêm dịch vụ.</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-pink-300 rounded-full"></div>
+                        <div>
+                            <h5 class="font-bold text-dark-pink text-sm">Thanh Thảo</h5>
+                            <div class="text-yellow-400 text-xs">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="bg-white w-full max-w-lg mx-4 p-8 rounded-[2.5rem] relative shadow-2xl border-4 border-pink-100">
+            <button onclick="toggleBookingModal()" class="absolute top-6 right-6 text-pink-300 hover:text-pink-600 text-3xl">&times;</button>
+            <h2 class="text-3xl font-serif mb-2 text-center text-dark-pink">Đặt Lịch Xinh</h2>
+            <p class="text-center text-gray-400 text-sm mb-8 italic">Vui lòng để lại thông tin, chúng tôi sẽ gọi lại xác nhận ngay!</p>
+            
+            <form id="bookingForm" class="space-y-4">
+                <input type="text" placeholder="Tên của bạn..." required class="w-full bg-pink-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-pink-300 outline-none">
+                <input type="tel" placeholder="Số điện thoại..." required class="w-full bg-pink-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-pink-300 outline-none">
+                <div class="grid grid-cols-2 gap-4">
+                    <select class="w-full bg-pink-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-pink-300 outline-none appearance-none">
+                        <option>Dịch vụ Nối Mi</option>
+                        <option>Dịch vụ Nails</option>
+                        <option>Combo Mi & Nails</option>
+                    </select>
+                    <input type="date" required class="w-full bg-pink-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-pink-300 outline-none">
+                </div>
+                <textarea rows="3" placeholder="Lời nhắn (nếu có)..." class="w-full bg-pink-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-pink-300 outline-none"></textarea>
+                <button type="submit" class="w-full btn-pink text-white font-bold py-4 rounded-2xl shadow-lg mt-4 text-lg">GỬI YÊU CẦU</button>
+            </form>
+            <div id="successMessage" class="hidden text-center mt-4 text-pink-600 font-bold p-6 bg-pink-50 rounded-2xl">
+                ✨ Yêu cầu của bạn đã được gửi đi! Hẹn gặp bạn sớm nhất!
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-24 bg-pink-50">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-serif text-dark-pink mb-12">Khoảnh Khắc Tại Tiệm</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="group relative overflow-hidden rounded-3xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="group relative overflow-hidden rounded-3xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="group relative overflow-hidden rounded-3xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="group relative overflow-hidden rounded-3xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pink-100 py-16 text-dark-pink">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-12">
+            <div>
+                <h3 class="text-2xl font-serif font-bold mb-6 italic">L'Amour Beauty</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Nơi mọi cô gái trở thành nàng thơ. Chúng tôi tin rằng vẻ đẹp bắt đầu từ việc yêu thương chính bản thân mình.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase tracking-widest text-xs">Liên Hệ</h4>
+                <p class="text-sm text-gray-600 mb-2">📍 123 Đường Hoa Hồng, Quận 1, Sài Gòn</p>
+                <p class="text-sm text-gray-600 mb-2">📞 098.xxx.xxxx</p>
+                <p class="text-sm text-gray-600">💖 IG: @lamourbeauty_official</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase tracking-widest text-xs">Thời Gian</h4>
+                <p class="text-sm text-gray-600">Thứ 2 - Chủ Nhật: 09:00 - 20:30</p>
+                <p class="text-xs text-pink-400 mt-2">*Vui lòng đặt lịch trước để được phục vụ tốt nhất.</p>
+            </div>
+        </div>
+        <div class="text-center mt-12 text-[10px] uppercase tracking-widest opacity-50">
+            Design with love &copy; 2024 L'Amour Beauty Salon
+        </div>
+    </footer>
+
+    <script>
+        function toggleBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            const isVisible = modal.style.display === 'flex';
+            modal.style.display = isVisible ? 'none' : 'flex';
+            if (isVisible) {
+                document.getElementById('bookingForm').classList.remove('hidden');
+                document.getElementById('successMessage').classList.add('hidden');
+            }
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target == modal) toggleBookingModal();
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.classList.add('hidden');
+            document.getElementById('successMessage').classList.remove('hidden');
+            setTimeout(() => { toggleBookingModal(); }, 2500);
+        });
+    </script>
+</body>
+</html>
